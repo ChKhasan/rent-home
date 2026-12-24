@@ -15,7 +15,7 @@
       </div>
     </fieldset>
 
-    <fieldset class="quick-search__group quick-search__group--occupancy quick-search__advanced">
+    <fieldset *ngIf="filter.deal_type === 'RENT'" class="quick-search__group quick-search__group--occupancy quick-search__advanced">
       <legend>Ijara turi</legend>
       <div class="quick-search__segments">
         <button
@@ -39,7 +39,7 @@
         [(ngModel)]="filter.region"
         optionLabel="name"
         optionValue="id"
-        placeholder="Hududni tanlang"
+        placeholder="Tanlang"
         [filter]="true"
         filterPlaceholder="Viloyatni qidiring"
         [showClear]="true"
@@ -58,7 +58,7 @@
         [(ngModel)]="filter.district"
         optionLabel="name"
         optionValue="id"
-        placeholder="Tumanni tanlang"
+        placeholder="Tanlang"
         [filter]="true"
         filterPlaceholder="Tumanni qidiring"
         [showClear]="true"
@@ -119,7 +119,7 @@
 <app-bottom-sheet #advancedSheet title="Batafsil filtrlar" closeLabel="Batafsil filtrlarni yopish">
   <div class="quick-search-sheet">
     <div class="quick-search-sheet__body">
-      <fieldset class="quick-search-sheet__section">
+      <fieldset *ngIf="filter.deal_type === 'RENT'" class="quick-search-sheet__section">
         <legend>Ijara turi</legend>
         <div class="quick-search__segments quick-search__segments--sheet">
           <button

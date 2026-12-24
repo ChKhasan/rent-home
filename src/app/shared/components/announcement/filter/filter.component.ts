@@ -103,6 +103,7 @@ export class FilterComponent implements OnInit {
       for (let item in this.filterForm) {
         this.filterForm[item as keyof FilterForm] = normalizedQuery[item] || this.filterForm[item as keyof FilterForm];
       }
+      if (this.filterForm.region) this.dictionaryService.__GET_DISTRICTS({ parent: this.filterForm.region });
       this.sliderValue[0] = Number(this.filterForm.total_price__gte);
       this.sliderValue[1] = Number(this.filterForm.total_price__lte);
       this.priceFilterDirty = query['total_price__gte'] != null || query['total_price__lte'] != null;
@@ -250,7 +251,9 @@ export class FilterComponent implements OnInit {
     this.onCurrencyChange(true);
     this.filterForm.need_people_count = null;
   }
-  onRegionChange(region: any): void {
+  onRegionChange(region: number): void {
+    this.filterForm.district = null;
+    this.dictionaryService.districts = [];
     this.dictionaryService.__GET_DISTRICTS({ parent: region });
   }
 }

@@ -9,9 +9,10 @@
       </div>
     </section>
     <ng-template #recommendations>
+      @let suggestions = distinctRecommendations;
       <app-listing-rail
-        *ngIf="rec_announcements.length; else recommendationsState"
-        [announcements]="rec_announcements"
+        *ngIf="!loading && suggestions.length; else recommendationsState"
+        [announcements]="suggestions"
         title="Tavsiya qilingan e'lonlar"
       ></app-listing-rail>
       <ng-template #recommendationsState>
@@ -38,14 +39,37 @@
         title="Yangi e'lonlar"
       ></app-listing-rail>
       <ng-template #newestState>
-        <section class="home-state" aria-labelledby="newest-title">
+        <section *ngIf="announcementsError; else empty" class="home-state" aria-labelledby="newest-title">
           <div>
             <h2 id="newest-title">Yangi e’lonlar</h2>
-            <p>{{ announcementsError ? 'E’lonlar yuklanmadi.' : 'Hozircha yangi e’lonlar yo‘q.' }}</p>
+            <p>E’lonlar yuklanmadi.</p>
           </div>
-          <button *ngIf="announcementsError" type="button" (click)="__GET_ANNOUNCEMENTS()">Qayta urinish</button>
-          <a *ngIf="!announcementsError" routerLink="/announcements">E’lonlarga o‘tish</a>
+          <button type="button" (click)="__GET_ANNOUNCEMENTS()">Qayta urinish</button>
         </section>
+        <ng-template #empty>
+          <section class="home-routes" aria-labelledby="routes-title">
+            <header>
+              <div>
+                <h2 id="routes-title">{{ cityName }} avtobus yo‘nalishlari</h2>
+                <p>Hozircha {{ currentDealType === 'SALE' ? 'sotuv' : 'ijara' }} e’lonlari yo‘q. Xaritada manzilingizga yaqin qatnovlarni toping.</p>
+              </div>
+              <a routerLink="/map" [queryParams]="{ deal_type: currentDealType }">
+                Xaritani ochish <svg lucideArrowRight [size]="18" aria-hidden="true"></svg>
+              </a>
+            </header>
+            @if (routes$ | async; as routes) {
+              <div class="home-routes__links" *ngIf="routes.length">
+                @for (route of routes.slice(0, 3); track route.ri) {
+                  <a routerLink="/map" [queryParams]="{ transports: route.ri, deal_type: currentDealType }">
+                    <svg lucideBusFront [size]="21" aria-hidden="true"></svg>
+                    <span>{{ route.name }}</span>
+                    <svg lucideArrowRight [size]="17" aria-hidden="true"></svg>
+                  </a>
+                }
+              </div>
+            }
+          </section>
+        </ng-template>
       </ng-template>
     </ng-template>
   </div>

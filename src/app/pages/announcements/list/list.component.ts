@@ -50,8 +50,8 @@ export class ListComponent implements OnInit, OnDestroy {
   public announcements: IAnnouncementListItem[] = [];
   public totalPage: number = 0;
   public readonly sortOptions = [
-    { label: 'Eng yangilari', value: 'created' },
-    { label: 'Eng eskilari', value: 'created_reverse' },
+    { label: 'Eng yangilari', value: 'created_reverse' },
+    { label: 'Eng eskilari', value: 'created' },
     { label: 'Avval arzonlari', value: 'total_price' },
     { label: 'Avval qimmatlari', value: 'total_price_reverse' },
   ];
@@ -80,7 +80,7 @@ export class ListComponent implements OnInit, OnDestroy {
     const region = this.queryConfig.activeQueryList()['region'];
     return this.queryConfig.generatorHttpParams({
       ...this.queryConfig.activeQueryWithDefaut(),
-      city: region ? null : MAP_CITY,
+      city: region || this.queryConfig.activeQueryList()['district'] ? null : MAP_CITY,
       deal_type: this.currentDealType,
     });
   }

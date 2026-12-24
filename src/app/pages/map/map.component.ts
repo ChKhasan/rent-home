@@ -184,8 +184,8 @@ export class MapComponent implements OnInit, OnDestroy {
 
   get listQueryParams(): Record<string, unknown> {
     const { announcement, ...query } = this.queryService.activeQueryListWithoutDefault();
-    const region = this.selectedDistrict ?? this.selectedRegion;
-    return region ? { ...query, region } : query;
+    if (!this.selectedRegion) return query;
+    return { ...query, region: this.selectedRegion, district: this.selectedDistrict };
   }
 
   isTransportLoading(transport: any): boolean {

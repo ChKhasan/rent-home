@@ -37,7 +37,8 @@ describe('MapComponent', () => {
     request.flush([{ ri: '1810', name: '181A · Namangan — Guldirov', type: 'BUS' }]);
     expect(component.transports[0].number).toBe('181A');
     expect(component.transports[0].stops).toBe('Guldirov');
-    expect(component.listQueryParams['region']).toBe(99);
+    expect(component.listQueryParams['region']).toBe(46);
+    expect(component.listQueryParams['district']).toBe(99);
     http.expectOne((req) => req.url === '/api/announcement/' && req.params.get('map_region') === '99')
       .flush({ count: 1, results: [{ id: 1, location_x: 41.3, location_y: 69.2 }] });
     expect(component.listingsLoaded).toBeTrue();

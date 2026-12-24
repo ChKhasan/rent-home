@@ -67,11 +67,12 @@ export class BannerFilterComponent implements OnInit {
   ngOnInit(): void {
     const params = this.route.snapshot.queryParamMap;
     const queryDealType = params.get('deal_type');
+    const dealType = isDealType(queryDealType) ? queryDealType : this.dealTypeService.current;
     const region = this.parsePositiveNumber(params.get('region'));
 
     this.filter = {
-      deal_type: isDealType(queryDealType) ? queryDealType : this.dealTypeService.current,
-      partnership: params.get('partnership') === 'true',
+      deal_type: dealType,
+      partnership: dealType === 'RENT' && params.get('partnership') === 'true',
       region,
       district: this.parsePositiveNumber(params.get('district')),
       room_count: this.parsePositiveNumber(params.get('room_count')),
@@ -85,6 +86,7 @@ export class BannerFilterComponent implements OnInit {
 
   selectDealType(type: DealType): void {
     this.filter.deal_type = type;
+    if (type === 'SALE') this.filter.partnership = false;
     this.dealTypeService.setDealType(type);
   }
 
@@ -122,10 +124,7 @@ export class BannerFilterComponent implements OnInit {
         queryParams,
         replaceUrl: true,
       })
-      .then((updated) => {
-        if (updated) return this.router.navigate(['/announcements'], { queryParams });
-        return false;
-      });
+      .then(() => this.router.navigate(['/announcements'], { queryParams }));
   }
 
   get advancedFilterCount(): number {
@@ -140,9 +139,9 @@ export class BannerFilterComponent implements OnInit {
   private queryParams(): Record<string, string | number | boolean> {
     const query: Record<string, string | number | boolean> = {
       deal_type: this.filter.deal_type,
-      partnership: this.filter.partnership,
     };
 
+    if (this.filter.deal_type === 'RENT') query['partnership'] = this.filter.partnership;
     if (this.filter.region) query['region'] = this.filter.region;
     if (this.filter.district) query['district'] = this.filter.district;
     if (this.filter.room_count) query['room_count'] = this.filter.room_count;

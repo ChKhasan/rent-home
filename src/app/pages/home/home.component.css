@@ -40,14 +40,16 @@
   background: var(--bg-surface);
 }
 
-.home-state h2 {
+.home-state h2,
+.home-routes h2 {
   color: var(--text-primary);
   font-size: 24px;
   font-weight: 700;
   line-height: 1.25;
 }
 
-.home-state p {
+.home-state p,
+.home-routes p {
   margin-top: 6px;
   color: var(--text-muted);
   font-size: 15px;
@@ -73,6 +75,47 @@
 .home-state button:hover,
 .home-state a:hover {
   background: var(--action-soft);
+}
+
+.home-routes header,
+.home-routes a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.home-routes header { flex-wrap: wrap; }
+
+.home-routes a {
+  min-height: 44px;
+  color: var(--action-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.home-routes__links {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+}
+
+.home-routes__links a {
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+}
+
+.home-routes__links a:hover {
+  border-color: var(--action-primary);
+  background: var(--action-soft);
+}
+
+.home-routes__links span {
+  flex: 1;
+  color: var(--text-primary);
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
@@ -115,5 +158,7 @@
     padding: 16px;
   }
 
-  .home-state h2 { font-size: 21px; }
+  .home-state h2, .home-routes h2 { font-size: 21px; }
+  .home-routes header { gap: 0; }
+  .home-routes__links { margin-top: 4px; gap: 8px; }
 }

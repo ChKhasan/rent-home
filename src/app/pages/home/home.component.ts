@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy } from '@angular/core';
-import { NgForOf, NgIf } from '@angular/common';
+import { AsyncPipe, NgForOf, NgIf } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { finalize, Subscription } from 'rxjs';
+import { catchError, finalize, map, of, shareReplay, Subscription } from 'rxjs';
+import { LucideArrowRight, LucideBusFront } from '@lucide/angular';
 import { BannerComponent } from '@components/home/banner/banner.component';
 import { QueryService } from '@services/query';
 import { environment } from '@environments';
@@ -11,8 +12,15 @@ import { ListingCardSkeletonComponent } from '@components/cards/listing-card-ske
 import { AuthService } from '@/core/services/auth/auth.service';
 import { DealTypeService } from '@/core/services/deal-type/deal-type.service';
 import { DealType, DEFAULT_DEAL_TYPE, isDealType } from '@/core/constants/deal-type';
-import { MAP_CITY } from '@/core/constants/map';
+import { MAP_CITY, MAP_CITY_NAME } from '@/core/constants/map';
 import { IAnnouncementListItem } from '@services/interfaces';
+
+interface HomeRoute {
+  ri: string;
+  name: string;
+  type: string;
+  has_geometry: boolean;
+}
 
 @Component({
   selector: 'app-home',
@@ -21,6 +29,9 @@ import { IAnnouncementListItem } from '@services/interfaces';
     NgIf,
     NgForOf,
     RouterLink,
+    AsyncPipe,
+    LucideBusFront,
+    LucideArrowRight,
     BannerComponent,
     ListingRailComponent,
     ListingCardSkeletonComponent,
@@ -41,6 +52,19 @@ export class HomeComponent implements OnInit, OnDestroy {
   public currentDealType: DealType = DEFAULT_DEAL_TYPE;
   private headers: Record<string, string> = {};
   private dealTypeSubscription?: Subscription;
+  private newestRequest?: Subscription;
+  private recommendationsRequest?: Subscription;
+  readonly cityName = MAP_CITY_NAME;
+  readonly routes$ = this.requestService.getData<HomeRoute[]>(environment.urls.GET_TRANSPORTS, { city: MAP_CITY }).pipe(
+    map(routes => routes.filter(route => route.type === 'BUS' && route.has_geometry && route.ri)),
+    catchError(() => of([])),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
+  get distinctRecommendations(): IAnnouncementListItem[] {
+    const newest = new Set(this.announcements.map(item => item.id));
+    return this.rec_announcements.filter(item => !newest.has(item.id));
+  }
 
   constructor(
     private readonly queryConfig: QueryService,
@@ -62,6 +86,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy(): void {
     this.dealTypeSubscription?.unsubscribe();
+    this.newestRequest?.unsubscribe();
+    this.recommendationsRequest?.unsubscribe();
   }
 
   private prepareHeaders() {
@@ -105,9 +131,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   __GET__REC_ANNOUNCEMENTS = () => {
+    this.recommendationsRequest?.unsubscribe();
     this.rec_loading = true;
     this.recommendationsError = false;
-    this.requestService
+    this.recommendationsRequest = this.requestService
       .getData<IAnnouncementListItem[]>(environment.urls.GET_HOME_RECOMMENDATIONS, this.buildParams(), { ...this.headers })
       .pipe(finalize(() => {
         this.rec_loading = false;
@@ -124,9 +151,10 @@ export class HomeComponent implements OnInit, OnDestroy {
       });
   };
   __GET_ANNOUNCEMENTS = () => {
+    this.newestRequest?.unsubscribe();
     this.loading = true;
     this.announcementsError = false;
-    this.requestService
+    this.newestRequest = this.requestService
       .getData(environment.urls.GET_ANNONCEMENTS, this.buildParams(), { ...this.headers })
       .pipe(finalize(() => {
         this.loading = false;

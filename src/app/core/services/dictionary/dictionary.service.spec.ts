@@ -45,4 +45,15 @@ describe('DictionaryService', () => {
     expect(request.request.params.get('page_size')).toBe('100');
     request.flush({ results: districts });
   });
+
+  it('shares district requests and ignores a late response for an old region', () => {
+    service.__GET_DISTRICTS({ parent: 1 });
+    service.__GET_DISTRICTS({ parent: 1 });
+    const first = http.expectOne(req => req.params.get('parent') === '1');
+    service.__GET_DISTRICTS({ parent: 2 });
+    const selected = [{ id: 22, name: 'Pop', level: 2, parent: 2 }];
+    http.expectOne(req => req.params.get('parent') === '2').flush(selected);
+    first.flush([]);
+    expect(service.districts).toEqual(selected);
+  });
 });
