@@ -9,7 +9,7 @@
   <span class="publisher-card__eyebrow">E’lon manbasi</span>
   <div class="publisher-card__meta">
     <strong id="source-title">{{ sourceHost }}</strong>
-    <p>Narx, sotuv shartlari va ko‘rik vaqtini asl manbadan aniqlang.</p>
+    <p>Narx, {{ announcement.deal_type === 'RENT' ? 'ijara' : 'sotuv' }} shartlari va ko‘rik vaqtini asl manbadan aniqlang.</p>
   </div>
   <a class="contact-action contact-action--primary" [href]="source" target="_blank" rel="noopener noreferrer">
     Asl e’lonni ochish
