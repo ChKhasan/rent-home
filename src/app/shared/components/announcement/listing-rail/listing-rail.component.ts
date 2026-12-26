@@ -10,7 +10,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Params, RouterLink } from '@angular/router';
 import { LucideChevronLeft, LucideChevronRight } from '@lucide/angular';
 import type { Swiper } from 'swiper/types';
 
@@ -43,6 +43,7 @@ export class ListingRailComponent implements OnChanges {
   @Input() title = '';
   @Input() subtitle = '';
   @Input() viewAllLink: string | null = '/announcements';
+  @Input() viewAllParams: Params | null = null;
   @Input() variant: 'default' | 'compact' = 'default';
 
   private swiperRef?: ElementRef<SwiperContainerElement>;

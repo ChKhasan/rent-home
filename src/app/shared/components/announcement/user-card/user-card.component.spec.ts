@@ -20,4 +20,13 @@ describe('UserCardComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('sends visitors to the source instead of the importing account', () => {
+    component.announcement = { source_url: 'https://www.example.org/123/', user: { id: 7 } };
+    fixture.detectChanges();
+    const card = fixture.nativeElement;
+    expect(card.querySelector('strong').textContent).toBe('example.org');
+    expect(card.querySelector('a').href).toBe(component.announcement.source_url);
+    expect(card.querySelector('.contact-actions')).toBeNull();
+  });
 });

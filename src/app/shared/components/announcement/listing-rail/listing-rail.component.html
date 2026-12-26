@@ -6,7 +6,7 @@
     </div>
 
     <div class="listing-rail__actions">
-      <a *ngIf="viewAllLink" [routerLink]="viewAllLink">Barchasini ko'rish</a>
+      <a *ngIf="viewAllLink" [routerLink]="viewAllLink" [queryParams]="viewAllParams">Barchasini ko'rish</a>
       <div *ngIf="useCarousel" class="listing-rail__navigation" aria-label="E'lonlar navigatsiyasi">
         <button
           type="button"

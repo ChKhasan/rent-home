@@ -9,6 +9,7 @@ import { PriceBlockComponent } from '@components/announcement/price-block/price-
 import { IAnnouncementInfo, IAgencyInfo } from '@services/interfaces';
 import { SkeletonModule } from 'primeng/skeleton';
 import { environment } from '@environments';
+import { resolveAnnouncementCoordinates } from '@/core/geo';
 import { RequestService } from '@services/request';
 import { PropertyGalleryComponent } from '@components/announcement/property-gallery/property-gallery.component';
 import { AboutComponent } from '@components/announcement/about/about.component';
@@ -25,6 +26,7 @@ import { LikesService } from '@services/likes';
 import {
   LucideArrowLeft,
   LucideBadgeCheck,
+  LucideExternalLink,
   LucideFlag,
   LucideHeart,
   LucideLoaderCircle,
@@ -46,7 +48,7 @@ type ContentReportCategory = 'fraud' | 'inappropriate' | 'spam' | 'harassment' |
 @Component({
   selector: 'app-view-page',
   standalone: true,
-  imports: [NgIf, NgForOf, NgTemplateOutlet, FormsModule, RouterLink, ButtonModule, DialogModule, TextareaModule, PriceBlockComponent, SkeletonModule, PropertyGalleryComponent, AboutComponent, UserCardComponent, ListingRailComponent, AnnouncementsCardComponent, PricePipe, LucideArrowLeft, LucideBadgeCheck, LucideFlag, LucideHeart, LucideLoaderCircle, LucideMapPin, LucideMessageCircle, LucidePhone, LucideShare2],
+  imports: [NgIf, NgForOf, NgTemplateOutlet, FormsModule, RouterLink, ButtonModule, DialogModule, TextareaModule, PriceBlockComponent, SkeletonModule, PropertyGalleryComponent, AboutComponent, UserCardComponent, ListingRailComponent, AnnouncementsCardComponent, PricePipe, LucideArrowLeft, LucideBadgeCheck, LucideExternalLink, LucideFlag, LucideHeart, LucideLoaderCircle, LucideMapPin, LucideMessageCircle, LucidePhone, LucideShare2],
   templateUrl: './view-page.component.html',
   styleUrl: './view-page.component.css',
 })
@@ -115,6 +117,10 @@ export class ViewPageComponent implements OnInit, OnDestroy {
     private toastService: ToastService,
     public likesService: LikesService,
   ) {}
+
+  get hasMapPin(): boolean {
+    return Boolean(resolveAnnouncementCoordinates(this.announcement));
+  }
 
   get contactUserId(): number | undefined {
     const user = this.announcement?.user as any;

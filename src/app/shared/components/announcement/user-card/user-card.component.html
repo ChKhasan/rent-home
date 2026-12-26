@@ -1,4 +1,15 @@
-<section class="publisher-card" aria-labelledby="publisher-card-title">
+<section *ngIf="announcement?.source_url as source" class="publisher-card" aria-labelledby="source-title">
+  <span class="publisher-card__eyebrow">E’lon manbasi</span>
+  <div class="publisher-card__meta">
+    <strong id="source-title">{{ sourceHost }}</strong>
+    <p>Narx, sotuv shartlari va ko‘rik vaqtini asl manbadan aniqlang.</p>
+  </div>
+  <a class="contact-action contact-action--primary" [href]="source" target="_blank" rel="noopener noreferrer">
+    Asl e’lonni ochish
+    <svg lucideExternalLink [size]="18" aria-hidden="true"></svg>
+  </a>
+</section>
+<section *ngIf="!announcement?.source_url" class="publisher-card" aria-labelledby="publisher-card-title">
   <span class="publisher-card__eyebrow">E'lon beruvchi</span>
   <div class="publisher-card__identity">
     <div class="publisher-card__avatar" [class.publisher-card__avatar--agency]="announcement?.publisher_type === 'AGENCY_AGENT'">

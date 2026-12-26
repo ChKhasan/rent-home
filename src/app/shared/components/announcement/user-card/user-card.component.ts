@@ -20,6 +20,10 @@ export class UserCardComponent {
   @ViewChild(AuthDialogComponent) authDialogComponent!: AuthDialogComponent;
   constructor(public authService: AuthService, private router: Router, private chatUrlService: ChatUrlService) {}
 
+  get sourceHost(): string {
+    return new URL(this.announcement.source_url).hostname.replace(/^www\./, '');
+  }
+
   get contactUserId(): number | undefined {
     return this.announcement?.publisher?.responsible_person?.user_id || this.announcement?.user?.id;
   }

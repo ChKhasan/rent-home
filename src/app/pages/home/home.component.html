@@ -47,6 +47,13 @@
           <button type="button" (click)="__GET_ANNOUNCEMENTS()">Qayta urinish</button>
         </section>
         <ng-template #empty>
+          @if (currentDealType === 'RENT' && !rec_loading && !rec_announcements.length) {
+            @if (sales$ | async; as sales) {
+              <app-listing-rail *ngIf="sales.homes?.length" [announcements]="sales.homes"
+                title="Sotuvdagi uylar" [subtitle]="sales.region" [viewAllParams]="sales.query">
+              </app-listing-rail>
+            }
+          }
           <section class="home-routes" aria-labelledby="routes-title">
             <header>
               <div>

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy } from '@angular/core';
 import { AsyncPipe, NgForOf, NgIf } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { catchError, finalize, map, of, shareReplay, Subscription } from 'rxjs';
+import { catchError, finalize, map, of, shareReplay, Subscription, switchMap } from 'rxjs';
 import { LucideArrowRight, LucideBusFront } from '@lucide/angular';
 import { BannerComponent } from '@components/home/banner/banner.component';
 import { QueryService } from '@services/query';
@@ -12,8 +12,9 @@ import { ListingCardSkeletonComponent } from '@components/cards/listing-card-ske
 import { AuthService } from '@/core/services/auth/auth.service';
 import { DealTypeService } from '@/core/services/deal-type/deal-type.service';
 import { DealType, DEFAULT_DEAL_TYPE, isDealType } from '@/core/constants/deal-type';
-import { MAP_CITY, MAP_CITY_NAME } from '@/core/constants/map';
-import { IAnnouncementListItem } from '@services/interfaces';
+import { DEFAULT_MAP_REGION, MAP_CITY, MAP_CITY_NAME } from '@/core/constants/map';
+import { DictionaryService } from '@/core/services/dictionary/dictionary.service';
+import { IAnnouncementList, IAnnouncementListItem } from '@services/interfaces';
 
 interface HomeRoute {
   ri: string;
@@ -55,6 +56,17 @@ export class HomeComponent implements OnInit, OnDestroy {
   private newestRequest?: Subscription;
   private recommendationsRequest?: Subscription;
   readonly cityName = MAP_CITY_NAME;
+  readonly sales$ = this.dictionaryService.loadRegions().pipe(
+    map(regions => regions.find(region => region.name.toLowerCase() === DEFAULT_MAP_REGION.toLowerCase())),
+    switchMap(region => {
+      if (!region) return of(null);
+      const query = { region: region.id, deal_type: 'SALE' };
+      return this.requestService.getData<IAnnouncementList>(environment.urls.GET_ANNONCEMENTS, {
+        ...query, page_size: 4,
+      }).pipe(map(response => ({ query, region: region.name, homes: response.results })));
+    }),
+    catchError(() => of(null)),
+  );
   readonly routes$ = this.requestService.getData<HomeRoute[]>(environment.urls.GET_TRANSPORTS, { city: MAP_CITY }).pipe(
     map(routes => routes.filter(route => route.type === 'BUS' && route.has_geometry && route.ri)),
     catchError(() => of([])),
@@ -67,6 +79,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   constructor(
+    private readonly dictionaryService: DictionaryService,
     private readonly queryConfig: QueryService,
     private readonly requestService: RequestService,
     private readonly authService: AuthService,
