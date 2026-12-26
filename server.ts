@@ -48,6 +48,11 @@ export function app(): express.Express {
     }),
   );
 
+  // Missing bundles from an older release must not fall through to HTML rendering.
+  server.get(/\.(?:m?js|css)$/i, (_req, res) => {
+    res.set('Cache-Control', 'no-store').sendStatus(404);
+  });
+
   // All regular routes use the Angular engine
   server.get('/{*splat}', (req, res, next) => {
     const { protocol, originalUrl, baseUrl, headers } = req;
@@ -60,7 +65,7 @@ export function app(): express.Express {
         publicPath: browserDistFolder,
         providers: [{ provide: APP_BASE_HREF, useValue: baseUrl }],
       })
-      .then((html) => res.send(html))
+      .then((html) => res.set('Cache-Control', 'no-cache').send(html))
       .catch((err) => next(err));
   });
 

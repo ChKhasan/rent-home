@@ -1,5 +1,5 @@
 import { ApplicationConfig, importProvidersFrom, inject, provideAppInitializer } from '@angular/core';
-import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
+import { provideRouter, withInMemoryScrolling, withNavigationErrorHandler } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
@@ -13,6 +13,7 @@ import { providePrimeNG } from 'primeng/config';
 import { ThemeService } from './core/services/theme/theme.service';
 import { NexthomePreset } from './core/theme/nexthome.preset';
 import { getRuntimeConfig } from './core/config/runtime-config';
+import { recoverLazyRoute } from './core/recover-lazy-route';
 
 const yandexMapsConfig: YaConfig = {
   apikey: getRuntimeConfig().yandexMapsApiKey || undefined,
@@ -25,6 +26,7 @@ appConfig = {
   providers: [
     provideRouter(
       routes,
+      withNavigationErrorHandler(recoverLazyRoute),
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',
