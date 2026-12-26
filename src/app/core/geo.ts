@@ -10,6 +10,20 @@ export interface AnnouncementLocation {
   location_y?: string | number | null;
 }
 
+export function announcementMapQuery(item?: {
+  id?: number;
+  region?: number | null;
+  district?: number | null;
+  deal_type?: string;
+} | null) {
+  return {
+    announcement: item?.id ?? null,
+    region: item?.region ?? null,
+    district: item?.district ?? null,
+    deal_type: item?.deal_type ?? null,
+  };
+}
+
 export function resolveAnnouncementCoordinates(value: AnnouncementLocation | null | undefined): [number, number] | null {
   const coordinates = value?.location?.type === 'Point' ? value.location.coordinates : null;
   const latitude = Number(coordinates?.[1] ?? value?.location_x);

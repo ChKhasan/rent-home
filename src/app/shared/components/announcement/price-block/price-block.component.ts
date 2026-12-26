@@ -21,7 +21,7 @@ import {
   parseRouteStops,
   RouteStop,
 } from './transport-route.utils';
-import { resolveAnnouncementCoordinates } from '@/core/geo';
+import { announcementMapQuery, resolveAnnouncementCoordinates } from '@/core/geo';
 
 type TransportType = Transport['type'];
 
@@ -241,9 +241,13 @@ export class PriceBlockComponent implements OnDestroy {
 
   get mapQueryParams(): Record<string, string | number | null> {
     return {
-      announcement: this.announcement?.id ?? null,
+      ...announcementMapQuery(this.announcement),
       transports: this.activeRoute?.transport.ri ?? null,
     };
+  }
+
+  get markerLabel(): string {
+    return this.announcement?.location_is_approximate ? 'Taxminiy joylashuv' : 'E’lon manzili';
   }
 
   onMapReady(event: { target: any }): void {

@@ -49,6 +49,7 @@ export interface IPublisherAnnouncementFields {
 }
 
 export type IAnnouncementInfo = paths['/api/announcement/{id}/']['get']['responses']['200']['content']['application/json'] & IPublisherAnnouncementFields & AnnouncementLocation & {
+  deal_type?: DealType;
   readonly source_url?: string | null;
   readonly district?: number | null;
   readonly created?: string | null;

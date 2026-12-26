@@ -9,7 +9,7 @@ import { PriceBlockComponent } from '@components/announcement/price-block/price-
 import { IAnnouncementInfo, IAgencyInfo } from '@services/interfaces';
 import { SkeletonModule } from 'primeng/skeleton';
 import { environment } from '@environments';
-import { resolveAnnouncementCoordinates } from '@/core/geo';
+import { announcementMapQuery, resolveAnnouncementCoordinates } from '@/core/geo';
 import { listingDate } from '@/core/common/listing-date';
 import { RequestService } from '@services/request';
 import { PropertyGalleryComponent } from '@components/announcement/property-gallery/property-gallery.component';
@@ -38,7 +38,6 @@ import {
 } from '@lucide/angular';
 
 type ModeratedAnnouncement = IAnnouncementInfo & {
-  deal_type?: 'RENT' | 'SALE';
   moderation_status?: 'pending' | 'approved' | 'rejected';
   moderation_comment?: string | null;
   agency?: IAgencyInfo | null;
@@ -118,6 +117,10 @@ export class ViewPageComponent implements OnInit, OnDestroy {
     private toastService: ToastService,
     public likesService: LikesService,
   ) {}
+
+  get mapQueryParams() {
+    return announcementMapQuery(this.announcement);
+  }
 
   get hasMapPin(): boolean {
     return Boolean(resolveAnnouncementCoordinates(this.announcement));

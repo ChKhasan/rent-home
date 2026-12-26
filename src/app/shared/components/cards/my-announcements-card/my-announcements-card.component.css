@@ -50,6 +50,27 @@
   color: var(--action-primary);
 }
 
+.listing-facts,
+.responsibility {
+  margin: 12px 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.listing-facts span {
+  padding: 3px 8px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+}
+
+.responsibility i {
+  color: var(--action-primary);
+}
+
 .card-price {
   margin: 0;
   white-space: nowrap;

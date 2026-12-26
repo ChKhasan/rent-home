@@ -34,6 +34,20 @@ describe('PriceBlockComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('keeps the listing district and sale filter when opening the full map from an estimated location', () => {
+    component.announcement = {
+      id: 41, region: 14, district: 27, deal_type: 'SALE', location_is_approximate: true,
+      location: { type: 'Point', coordinates: [71.2, 41.04] },
+    };
+    expect(component.mapQueryParams).toEqual({
+      announcement: 41, region: 14, district: 27, deal_type: 'SALE', transports: null,
+    });
+    expect(component.markerLabel).toBe('Taxminiy joylashuv');
+    component.announcement = { id: 42, deal_type: 'RENT' };
+    expect(component.markerLabel).toBe('E’lon manzili');
+    expect(component.mapQueryParams['district']).toBeNull();
+  });
+
   it('parses route coordinates and calculates the nearest distance', () => {
     const route = parseRoutePath('41.0000,69.0010 41.0100,69.0010 invalid');
     const proximity = findNearestRoutePoint([41.005, 69], [route]);
@@ -92,6 +106,7 @@ describe('PriceBlockComponent', () => {
 
     expect(requestService.requestData.calls.first().args).toEqual(['/api/bus/', 'POST', { id: '101' }]);
     expect(component.activeRoute?.transport).toBe(bus);
+    expect(component.mapQueryParams['transports']).toBe('101');
     expect(component.activeRoute?.style.color).toBe('#168a4f');
     expect(component.activeRoute?.style.marker['preset']).toBe('islands#blueMassTransitIcon');
     expect(component.activeRoute?.style.stop['iconLayout']).toBe('default#image');

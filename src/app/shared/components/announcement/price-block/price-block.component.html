@@ -1,7 +1,7 @@
 <section class="price-block" aria-labelledby="location-section-title">
   <header class="location-header">
     <div>
-      <span>Joylashuv</span>
+      <span>{{ announcement?.location_is_approximate ? markerLabel : 'Joylashuv' }}</span>
       <h2 id="location-section-title">Manzil va yaqin transport</h2>
     </div>
     <a routerLink="/map" [queryParams]="mapQueryParams" class="map-link">
@@ -23,7 +23,7 @@
     </div>
     <ya-map [center]="center" [zoom]="zoom" (ready)="onMapReady($event)" (boundschange)="onMapBoundsChange($event)">
       <ya-placemark [geometry]="center"
-        [properties]="{ hintContent: 'E’lon manzili', balloonContentHeader: 'E’lon manzili', balloonContentBody: announcement?.address || '' }"
+        [properties]="{ hintContent: markerLabel, balloonContentHeader: markerLabel, balloonContentBody: announcement?.address || '' }"
         [options]="propertyMarkerOptions"></ya-placemark>
       <ng-container *ngIf="activeRoute as route">
         <ya-geoobject *ngIf="route.forward.length" [feature]="{ geometry: { type: 'LineString', coordinates: route.forward } }" [options]="route.style.forward"></ya-geoobject>
