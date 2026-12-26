@@ -17,6 +17,7 @@ import {
 } from '@lucide/angular';
 
 import { IAnnouncementListItem } from '@services/interfaces';
+import { listingDate } from '@/core/common/listing-date';
 import { LikesService } from '@services/likes';
 import { AuthService } from '@services/auth';
 import { PricePipe } from '@/shared/pipes/price/price.pipe';
@@ -130,14 +131,7 @@ export class AnnouncementsCardComponent {
   }
 
   get createdDateLabel(): string {
-    if (!this.announcement.created) return '';
-    const date = new Date(this.announcement.created);
-    if (Number.isNaN(date.getTime())) return '';
-    return new Intl.DateTimeFormat('uz-UZ', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    }).format(date);
+    return listingDate(this.announcement.created);
   }
 
   check_auth(id: number): void {

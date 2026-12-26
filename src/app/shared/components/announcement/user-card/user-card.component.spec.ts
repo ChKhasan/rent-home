@@ -21,6 +21,19 @@ describe('UserCardComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('links the agency portfolio while keeping the original seller as contact', () => {
+    component.announcement = {
+      source_url: 'https://example.org/sale', publisher_type: 'AGENCY_AGENT',
+      publisher: { type: 'AGENCY_AGENT', agency: { id: 21, name: 'Chinor' } },
+    };
+    fixture.detectChanges();
+    const card = fixture.nativeElement;
+    expect(card.textContent).toContain('Chinor');
+    expect(card.querySelector('a[href="/agencies/21"]')).toBeTruthy();
+    expect(card.querySelector('a.contact-action').href).toBe('https://example.org/sale');
+    expect(card.querySelector('.contact-actions')).toBeNull();
+  });
+
   it('sends visitors to the source instead of the importing account', () => {
     component.announcement = { source_url: 'https://www.example.org/123/', user: { id: 7 } };
     fixture.detectChanges();

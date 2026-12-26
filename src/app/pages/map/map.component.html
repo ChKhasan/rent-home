@@ -244,6 +244,7 @@
         <ya-clusterer [options]="{ minClusterSize: 2, hasBalloon: false }">
           <ng-container *ngFor="let announcement of announcements; trackBy: trackAnnouncement">
             <ya-placemark *ngIf="isAnnouncementMarkerVisible(announcement)" [geometry]="announcement.geometry"
+                [properties]="{ hintContent: announcement.location_is_approximate ? 'Taxminiy joylashuv' : 'Uyni ko‘rish' }"
                 (yaclick)="selectingDestination ? handleDestinationMapClick($event) : handleAnnounce(announcement.id)" [options]="{
                   preset: 'islands#blueHomeIcon',
                   iconColor: '#00a000',
@@ -340,7 +341,7 @@
           }"></ya-placemark>
         <ya-placemark *ngIf="showInfo && currentAnnouce?.geometry" [geometry]="currentAnnouce.geometry"
           [properties]="{
-            hintContent: 'Tanlangan uy',
+            hintContent: currentAnnouce.location_is_approximate ? 'Taxminiy joylashuv' : 'Tanlangan uy',
             balloonContentHeader: currentAnnouce.title,
             balloonContentBody: currentAnnouce.address
           }" [options]="{
@@ -369,6 +370,7 @@
       <div class="home-connection-summary__heading">
         <div>
           <h2 id="map-announcement-title">Tanlangan uy</h2>
+          <p *ngIf="currentAnnouce?.location_is_approximate">Taxminiy joylashuv. Aniq manzilni sotuvchi bilan tekshiring.</p>
           <p *ngIf="commuteDestination">Uy va manzil atrofida {{ routeSearchRadiusMeters }} m</p>
         </div>
         <button type="button" aria-label="E'lon ma'lumotini yopish" title="Yopish"

@@ -5,6 +5,7 @@ export interface GeoJSONPoint {
 
 export interface AnnouncementLocation {
   location?: GeoJSONPoint | null;
+  readonly location_is_approximate?: boolean;
   location_x?: string | number | null;
   location_y?: string | number | null;
 }

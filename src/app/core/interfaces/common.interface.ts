@@ -48,7 +48,11 @@ export interface IPublisherAnnouncementFields {
   last_confirmed_at?: string | null;
 }
 
-export type IAnnouncementInfo = paths['/api/announcement/{id}/']['get']['responses']['200']['content']['application/json'] & IPublisherAnnouncementFields & AnnouncementLocation & { readonly source_url?: string | null };
+export type IAnnouncementInfo = paths['/api/announcement/{id}/']['get']['responses']['200']['content']['application/json'] & IPublisherAnnouncementFields & AnnouncementLocation & {
+  readonly source_url?: string | null;
+  readonly district?: number | null;
+  readonly created?: string | null;
+};
 export type IAnnouncementListItem = components['schemas']['Announcement'] & IPublisherAnnouncementFields & AnnouncementLocation;
 export type IAnnouncementRequestBody = paths['/api/announcement/']['post']['requestBody']['content']['application/json'] & IPublisherAnnouncementFields & AnnouncementLocation;
 

@@ -69,9 +69,11 @@
                 <span *ngIf="listingDateLabel">Joylandi: {{ listingDateLabel }}</span>
               </div>
               <h1>{{ announcement.title }}</h1>
-              <a [routerLink]="hasMapPin ? '/map' : null" [queryParams]="{ announcement: announcement.id }" class="listing-header__address">
+              <a [routerLink]="hasMapPin ? '/map' : null"
+                [queryParams]="{ announcement: announcement.id, region: announcement.region, district: announcement.district, deal_type: announcement.deal_type }"
+                class="listing-header__address">
                 <svg lucideMapPin [size]="19" aria-hidden="true"></svg>
-                <span>{{ announcement.address || 'Manzil ko‘rsatilmagan' }}</span>
+                <span>{{ announcement.address || 'Manzil ko‘rsatilmagan' }}<strong *ngIf="hasMapPin && announcement.location_is_approximate"> · Taxminiy joylashuv</strong></span>
               </a>
               <section class="price-summary price-summary--mobile" aria-label="E'lon narxi">
                 <ng-container *ngTemplateOutlet="priceSummary"></ng-container>

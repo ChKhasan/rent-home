@@ -10,6 +10,7 @@ import { IAnnouncementInfo, IAgencyInfo } from '@services/interfaces';
 import { SkeletonModule } from 'primeng/skeleton';
 import { environment } from '@environments';
 import { resolveAnnouncementCoordinates } from '@/core/geo';
+import { listingDate } from '@/core/common/listing-date';
 import { RequestService } from '@services/request';
 import { PropertyGalleryComponent } from '@components/announcement/property-gallery/property-gallery.component';
 import { AboutComponent } from '@components/announcement/about/about.component';
@@ -164,15 +165,7 @@ export class ViewPageComponent implements OnInit, OnDestroy {
   }
 
   get listingDateLabel(): string {
-    const created = (this.announcement as any)?.created;
-    if (!created) return '';
-    const date = new Date(created);
-    if (Number.isNaN(date.getTime())) return '';
-    return new Intl.DateTimeFormat('uz-UZ', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    }).format(date);
+    return listingDate(this.announcement?.created);
   }
 
   get isLiked(): boolean {

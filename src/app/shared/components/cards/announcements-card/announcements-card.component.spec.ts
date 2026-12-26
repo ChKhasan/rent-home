@@ -44,6 +44,12 @@ describe('AnnouncementsCardComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('shows the Uzbekistan calendar date even across midnight', () => {
+    fixture.componentRef.setInput('announcement', { ...component.announcement, created: '2026-12-25T20:00:00Z' });
+    fixture.detectChanges();
+    expect(component.createdDateLabel).toBe('26.12.2026');
+  });
+
   it('renders only the first image without an inner media slider', () => {
     const element: HTMLElement = fixture.nativeElement;
 
